@@ -1,0 +1,11 @@
+{
+  "name": "gangyi-feedback",
+  "version": "1.0.0",
+  "description": "港艺奢护客户反馈征集页面",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "resend": "^3.2.0"
+  }
+}

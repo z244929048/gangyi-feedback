@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>港艺奢护｜海雅缤纷城店 - 客户反馈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-bg: #FAF8F5;
+      --color-text: #2C2A26;
+      --color-text-light: #7A7670;
+      --color-accent: #B8A99A;
+      --color-accent-dark: #8B7D6B;
+      --color-border: #E8E4DE;
+      --color-white: #FFFFFF;
+      --font-serif: 'Playfair Display', 'Noto Serif SC', 'Songti SC', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.8;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .shop-name {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--color-text);
+      margin-bottom: 32px;
+      font-family: var(--font-serif);
+    }
+
+    .shop-name span {
+      color: var(--color-accent-dark);
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background-color: var(--color-accent);
+      margin: 0 auto 32px;
+    }
+
+    .intro-text {
+      font-size: 15px;
+      color: var(--color-text-light);
+      line-height: 2;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--color-text-light);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+    }
+
+    /* Tags */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      font-size: 14px;
+      color: var(--color-text-light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+      font-family: var(--font-serif);
+      letter-spacing: 0.05em;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tag:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent-dark);
+    }
+
+    .tag.selected {
+      background-color: var(--color-text);
+      border-color: var(--color-text);
+      color: var(--color-bg);
+    }
+
+    /* Textarea */
+    .textarea-wrapper {
+      position: relative;
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 20px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--color-text);
+      background-color: var(--color-white);
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      line-height: 1.8;
+    }
+
+    .feedback-textarea::placeholder {
+      color: var(--color-accent);
+    }
+
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--color-accent-dark);
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: var(--color-accent);
+      margin-top: 8px;
+      font-family: var(--font-sans);
+    }
+
+    /* Radio Options */
+    .radio-options {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 16px 20px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      background: var(--color-white);
+    }
+
+    .radio-option:hover {
+      border-color: var(--color-accent);
+    }
+
+    .radio-option.selected {
+      border-color: var(--color-text);
+      background-color: var(--color-white);
+    }
+
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      margin-right: 16px;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .radio-option.selected .radio-circle {
+      border-color: var(--color-text);
+      background-color: var(--color-text);
+    }
+
+    .radio-option.selected .radio-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      background-color: var(--color-white);
+      border-radius: 50%;
+    }
+
+    .radio-label {
+      font-size: 14px;
+      color: var(--color-text);
+      letter-spacing: 0.03em;
+    }
+
+    .radio-option.selected .radio-label {
+      font-weight: 500;
+    }
+
+    /* Wechat Input */
+    .wechat-input-wrapper {
+      margin-top: 16px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .wechat-input-wrapper.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wechat-input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--color-text);
+      background-color: var(--color-white);
+      transition: border-color 0.3s ease;
+    }
+
+    .wechat-input::placeholder {
+      color: var(--color-accent);
+    }
+
+    .wechat-input:focus {
+      outline: none;
+      border-color: var(--color-accent-dark);
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 18px 32px;
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border: none;
+      border-radius: 2px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 48px;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--color-accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      background-color: var(--color-accent);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-btn.loading {
+      pointer-events: none;
+    }
+
+    /* Success Page */
+    .success-page {
+      display: none;
+      text-align: center;
+      padding: 80px 24px;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .success-page.hidden {
+      display: none;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 40px;
+      border: 1px solid var(--color-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--color-accent-dark);
+    }
+
+    .success-title {
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--color-text);
+      margin-bottom: 20px;
+    }
+
+    .success-text {
+      font-size: 14px;
+      color: var(--color-text-light);
+      line-height: 2;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .success-divider {
+      width: 32px;
+      height: 1px;
+      background-color: var(--color-accent);
+      margin: 40px auto;
+    }
+
+    .back-btn {
+      padding: 14px 40px;
+      background-color: transparent;
+      color: var(--color-text-light);
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .back-btn:hover {
+      border-color: var(--color-text);
+      color: var(--color-text);
+    }
+
+    /* Form Page */
+    .form-page {
+      display: block;
+    }
+
+    .form-page.hidden {
+      display: none;
+    }
+
+    /* Error Message */
+    .error-msg {
+      color: #C45C5C;
+      font-size: 13px;
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: var(--color-accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+      .container {
+        padding: 40px 20px 60px;
+      }
+
+      .shop-name {
+        font-size: 24px;
+        letter-spacing: 0.08em;
+      }
+
+      .intro-text {
+        font-size: 14px;
+      }
+
+      .tag {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+
+      .feedback-textarea {
+        min-height: 140px;
+        padding: 16px;
+        font-size: 14px;
+      }
+
+      .radio-option {
+        padding: 14px 16px;
+      }
+
+      .radio-label {
+        font-size: 13px;
+      }
+
+      .submit-btn {
+        padding: 16px 24px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Form Page -->
+  <div class="form-page" id="formPage">
+    <div class="container">
+      <header class="header">
+        <h1 class="shop-name">港艺奢护<span>｜</span>海雅缤纷城店</h1>
+        <div class="divider"></div>
+        <p class="intro-text">每一次悉心养护，都值得被认真对待。<br>您的声音，是我们精益求精的方向。</p>
+      </header>
+
+      <form id="feedbackForm">
+        <!-- Tags Section -->
+        <section class="section">
+          <h2 class="section-title">您想反馈的问题（可多选）</h2>
+          <div class="tags-container" id="tagsContainer">
+            <button type="button" class="tag" data-value="服务态度">服务态度</button>
+            <button type="button" class="tag" data-value="修复/养护效果">修复/养护效果</button>
+            <button type="button" class="tag" data-value="等待时间">等待时间</button>
+            <button type="button" class="tag" data-value="价格透明度">价格透明度</button>
+            <button type="button" class="tag" data-value="沟通顺畅度">沟通顺畅度</button>
+            <button type="button" class="tag" data-value="店铺环境">店铺环境</button>
+            <button type="button" class="tag" data-value="取送便利性">取送便利性</button>
+          </div>
+        </section>
+
+        <!-- Feedback Text Section -->
+        <section class="section">
+          <h2 class="section-title">您的意见</h2>
+          <div class="textarea-wrapper">
+            <textarea 
+              class="feedback-textarea" 
+              id="feedbackText"
+              placeholder="请告诉我们您的想法..."
+              maxlength="2000"
+            ></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 2000</div>
+          </div>
+          <p class="error-msg" id="feedbackError">请填写您的意见内容</p>
+        </section>
+
+        <!-- Submit Type Section -->
+        <section class="section">
+          <h2 class="section-title">提交方式</h2>
+          <div class="radio-options">
+            <div class="radio-option selected" data-type="anonymous">
+              <div class="radio-circle"></div>
+              <span class="radio-label">匿名提交</span>
+            </div>
+            <div class="radio-option" data-type="wechat">
+              <div class="radio-circle"></div>
+              <span class="radio-label">微信同名提交</span>
+            </div>
+          </div>
+          <div class="wechat-input-wrapper" id="wechatInputWrapper">
+            <input 
+              type="text" 
+              class="wechat-input" 
+              id="wechatName"
+              placeholder="请输入您的微信昵称"
+              maxlength="50"
+            >
+          </div>
+        </section>
+
+        <button type="submit" class="submit-btn" id="submitBtn">提交意见</button>
+      </form>
+
+      <footer class="footer">
+        <p class="footer-text">感谢您的信任与支持</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Success Page -->
+  <div class="success-page hidden" id="successPage">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h2 class="success-title">感谢您的宝贵意见</h2>
+    <p class="success-text">我们会认真倾听每一条声音，<br>期待为您带来更优质的服务体验。</p>
+    <div class="success-divider"></div>
+    <button class="back-btn" id="backBtn">继续浏览</button>
+  </div>
+
+  <script>
+    (function() {
+      // Elements
+      const formPage = document.getElementById('formPage');
+      const successPage = document.getElementById('successPage');
+      const feedbackForm = document.getElementById('feedbackForm');
+      const tagsContainer = document.getElementById('tagsContainer');
+      const feedbackText = document.getElementById('feedbackText');
+      const charCount = document.getElementById('charCount');
+      const submitBtn = document.getElementById('submitBtn');
+      const feedbackError = document.getElementById('feedbackError');
+      const wechatInputWrapper = document.getElementById('wechatInputWrapper');
+      const wechatNameInput = document.getElementById('wechatName');
+      const backBtn = document.getElementById('backBtn');
+      const radioOptions = document.querySelectorAll('.radio-option');
+
+      let selectedTags = [];
+      let submitType = 'anonymous';
+
+      // Tags selection
+      tagsContainer.addEventListener('click', function(e) {
+        if (e.target.classList.contains('tag')) {
+          const value = e.target.dataset.value;
+          e.target.classList.toggle('selected');
+          
+          if (selectedTags.includes(value)) {
+            selectedTags = selectedTags.filter(tag => tag !== value);
+          } else {
+            selectedTags.push(value);
+          }
+        }
+      });
+
+      // Char count
+      feedbackText.addEventListener('input', function() {
+        charCount.textContent = this.value.length;
+        if (this.value.trim()) {
+          feedbackError.classList.remove('visible');
+        }
+      });
+
+      // Radio options
+      radioOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          radioOptions.forEach(opt => opt.classList.remove('selected'));
+          this.classList.add('selected');
+          submitType = this.dataset.type;
+          
+          if (submitType === 'wechat') {
+            wechatInputWrapper.classList.add('visible');
+          } else {
+            wechatInputWrapper.classList.remove('visible');
+          }
+        });
+      });
+
+      // Form submission
+      feedbackForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Validate
+        const feedback = feedbackText.value.trim();
+        if (!feedback) {
+          feedbackError.classList.add('visible');
+          feedbackText.focus();
+          return;
+        }
+
+        // Prepare data
+        const data = {
+          labels: selectedTags,
+          feedback: feedback,
+          submitType: submitType,
+          wechatName: submitType === 'wechat' ? wechatNameInput.value.trim() : ''
+        };
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        submitBtn.textContent = '提交中...';
+
+        try {
+          const response = await fetch('/api/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            // Success
+            formPage.classList.add('hidden');
+            successPage.classList.remove('hidden');
+            window.scrollTo(0, 0);
+          } else {
+            // Error
+            alert(result.message || '提交失败，请稍后重试');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('loading');
+            submitBtn.textContent = '提交意见';
+          }
+        } catch (error) {
+          console.error('Submit error:', error);
+          alert('网络连接失败，请检查网络后重试');
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('loading');
+          submitBtn.textContent = '提交意见';
+        }
+      });
+
+      // Back button
+      backBtn.addEventListener('click', function() {
+        // Reset form
+        selectedTags = [];
+        document.querySelectorAll('.tag').forEach(tag => tag.classList.remove('selected'));
+        feedbackText.value = '';
+        charCount.textContent = '0';
+        wechatNameInput.value = '';
+        submitType = 'anonymous';
+        radioOptions.forEach(opt => opt.classList.remove('selected'));
+        radioOptions[0].classList.add('selected');
+        wechatInputWrapper.classList.remove('visible');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        submitBtn.textContent = '提交意见';
+
+        // Show form
+        successPage.classList.add('hidden');
+        formPage.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
